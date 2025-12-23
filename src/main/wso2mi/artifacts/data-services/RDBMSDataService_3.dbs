@@ -1,0 +1,26 @@
+<data name="RDBMSDataService_3" transports="http https local">
+   <config enableOData="false" id="Datasource">
+      <property name="carbon_datasource_name">rdbms_datasource_mysql</property>
+   </config>
+   <query id="GetEmployeeDetails" useConfig="Datasource">
+      <sql>select EmployeeNumber, FirstName, LastName, Email, Salary from Employees where EmployeeNumber=:EmployeeNumber</sql>
+      <result element="Entries" rowName="Entry">
+         <element column="EmployeeNumber" name="EmployeeNumber" xsdType="string"/>
+         <element column="FirstName" name="FirstName" xsdType="string"/>
+         <element column="LastName" name="LastName" xsdType="string"/>
+         <element column="Email" name="Email" xsdType="string"/>
+         <element column="Salary" name="Salary" xsdType="string"/>
+      </result>
+      <param name="EmployeeNumber" sqlType="STRING"/>
+   </query>
+   <operation name="GetEmployeeOp">
+      <call-query href="GetEmployeeDetails">
+         <with-param name="EmployeeNumber" query-param="EmployeeNumber"/>
+      </call-query>
+   </operation>
+   <resource method="GET" path="Employee/{EmployeeNumber}">
+      <call-query href="GetEmployeeDetails">
+         <with-param name="EmployeeNumber" query-param="EmployeeNumber"/>
+      </call-query>
+   </resource>
+</data>

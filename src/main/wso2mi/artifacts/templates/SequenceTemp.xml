@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template name="SequenceTemp" xmlns="http://ws.apache.org/ns/synapse">
+    <parameter defaultValue="hello" isMandatory="true" name="sampleSeq" />
+    <sequence statistics="enable" trace="enable">
+    </sequence>
+</template>
